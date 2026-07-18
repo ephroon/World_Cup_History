@@ -1,0 +1,131 @@
+{
+  "editions": [
+    {
+      "year": 2022,
+      "host": "Qatar",
+      "winner": "Argentina",
+      "runnerUp": "France",
+      "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/e/e3/2022_FIFA_World_Cup.svg/200px-2022_FIFA_World_Cup.svg.png",
+      "detailed": true,
+      "groups": [
+        {
+          "name": "Group A",
+          "teams": [
+            {"name": "Netherlands", "mp": 3, "w": 2, "d": 1, "l": 0, "pts": 7},
+            {"name": "Senegal", "mp": 3, "w": 2, "d": 0, "l": 1, "pts": 6},
+            {"name": "Ecuador", "mp": 3, "w": 1, "d": 1, "l": 1, "pts": 4},
+            {"name": "Qatar", "mp": 3, "w": 0, "d": 0, "l": 3, "pts": 0}
+          ],
+          "matches": [
+            {"team1": "Qatar", "score1": 0, "team2": "Ecuador", "score2": 2},
+            {"team1": "Senegal", "score1": 0, "team2": "Netherlands", "score2": 2},
+            {"team1": "Qatar", "score1": 1, "team2": "Senegal", "score2": 3},
+            {"team1": "Netherlands", "score1": 1, "team2": "Ecuador", "score2": 1},
+            {"team1": "Ecuador", "score1": 1, "team2": "Senegal", "score2": 2},
+            {"team1": "Netherlands", "score1": 2, "team2": "Qatar", "score2": 0}
+          ]
+        },
+        {
+          "name": "Group B",
+          "teams": [
+            {"name": "England", "mp": 3, "w": 2, "d": 1, "l": 0, "pts": 7},
+            {"name": "United States", "mp": 3, "w": 1, "d": 2, "l": 0, "pts": 5},
+            {"name": "Iran", "mp": 3, "w": 1, "d": 0, "l": 2, "pts": 3},
+            {"name": "Wales", "mp": 3, "w": 0, "d": 1, "l": 2, "pts": 1}
+          ],
+          "matches": [
+            {"team1": "England", "score1": 6, "team2": "Iran", "score2": 2},
+            {"team1": "United States", "score1": 1, "team2": "Wales", "score2": 1},
+            {"team1": "Wales", "score1": 0, "team2": "Iran", "score2": 2},
+            {"team1": "England", "score1": 0, "team2": "United States", "score2": 0},
+            {"team1": "Wales", "score1": 0, "team2": "England", "score2": 3},
+            {"team1": "Iran", "score1": 0, "team2": "United States", "score2": 1}
+          ]
+        },
+        {
+          "name": "Group C",
+          "teams": [
+            {"name": "Argentina", "mp": 3, "w": 2, "d": 0, "l": 1, "pts": 6},
+            {"name": "Poland", "mp": 3, "w": 1, "d": 1, "l": 1, "pts": 4},
+            {"name": "Mexico", "mp": 3, "w": 1, "d": 1, "l": 1, "pts": 4},
+            {"name": "Saudi Arabia", "mp": 3, "w": 1, "d": 0, "l": 2, "pts": 3}
+          ],
+          "matches": [
+             {"team1": "Argentina", "score1": 1, "team2": "Saudi Arabia", "score2": 2},
+             {"team1": "Mexico", "score1": 0, "team2": "Poland", "score2": 0},
+             {"team1": "Poland", "score1": 2, "team2": "Saudi Arabia", "score2": 0},
+             {"team1": "Argentina", "score1": 2, "team2": "Mexico", "score2": 0},
+             {"team1": "Poland", "score1": 0, "team2": "Argentina", "score2": 2},
+             {"team1": "Saudi Arabia", "score1": 1, "team2": "Mexico", "score2": 2}
+          ]
+        },
+        {
+          "name": "Group D",
+          "teams": [
+            {"name": "France", "mp": 3, "w": 2, "d": 0, "l": 1, "pts": 6},
+            {"name": "Australia", "mp": 3, "w": 2, "d": 0, "l": 1, "pts": 6},
+            {"name": "Tunisia", "mp": 3, "w": 1, "d": 1, "l": 1, "pts": 4},
+            {"name": "Denmark", "mp": 3, "w": 0, "d": 1, "l": 2, "pts": 1}
+          ],
+          "matches": [
+             {"team1": "Denmark", "score1": 0, "team2": "Tunisia", "score2": 0},
+             {"team1": "France", "score1": 4, "team2": "Australia", "score2": 1},
+             {"team1": "Tunisia", "score1": 0, "team2": "Australia", "score2": 1},
+             {"team1": "France", "score1": 2, "team2": "Denmark", "score2": 1},
+             {"team1": "Australia", "score1": 1, "team2": "Denmark", "score2": 0},
+             {"team1": "Tunisia", "score1": 1, "team2": "France", "score2": 0}
+          ]
+        }
+      ],
+      "knockout": {
+        "roundOf16": [
+          {"id": "m1", "team1": "Netherlands", "score1": 3, "team2": "United States", "score2": 1},
+          {"id": "m2", "team1": "Argentina", "score1": 2, "team2": "Australia", "score2": 1},
+          {"id": "m3", "team1": "Japan", "score1": "1 (1)", "team2": "Croatia", "score2": "1 (3)"},
+          {"id": "m4", "team1": "Brazil", "score1": 4, "team2": "South Korea", "score2": 1},
+          {"id": "m5", "team1": "England", "score1": 3, "team2": "Senegal", "score2": 0},
+          {"id": "m6", "team1": "France", "score1": 3, "team2": "Poland", "score2": 1},
+          {"id": "m7", "team1": "Morocco", "score1": "0 (3)", "team2": "Spain", "score2": "0 (0)"},
+          {"id": "m8", "team1": "Portugal", "score1": 6, "team2": "Switzerland", "score2": 1}
+        ],
+        "quarterFinals": [
+          {"id": "q1", "team1": "Netherlands", "score1": "2 (3)", "team2": "Argentina", "score2": "2 (4)"},
+          {"id": "q2", "team1": "Croatia", "score1": "1 (4)", "team2": "Brazil", "score2": "1 (2)"},
+          {"id": "q3", "team1": "England", "score1": 1, "team2": "France", "score2": 2},
+          {"id": "q4", "team1": "Morocco", "score1": 1, "team2": "Portugal", "score2": 0}
+        ],
+        "semiFinals": [
+          {"id": "s1", "team1": "Argentina", "score1": 3, "team2": "Croatia", "score2": 0},
+          {"id": "s2", "team1": "France", "score1": 2, "team2": "Morocco", "score2": 0}
+        ],
+        "thirdPlace": [
+          {"id": "t1", "team1": "Croatia", "score1": 2, "team2": "Morocco", "score2": 1}
+        ],
+        "final": [
+          {"id": "f1", "team1": "Argentina", "score1": "3 (4)", "team2": "France", "score2": "3 (2)"}
+        ]
+      }
+    },
+    { "year": 2018, "host": "Russia", "winner": "France", "runnerUp": "Croatia", "detailed": false },
+    { "year": 2014, "host": "Brazil", "winner": "Germany", "runnerUp": "Argentina", "detailed": false },
+    { "year": 2010, "host": "South Africa", "winner": "Spain", "runnerUp": "Netherlands", "detailed": false },
+    { "year": 2006, "host": "Germany", "winner": "Italy", "runnerUp": "France", "detailed": false },
+    { "year": 2002, "host": "South Korea / Japan", "winner": "Brazil", "runnerUp": "Germany", "detailed": false },
+    { "year": 1998, "host": "France", "winner": "France", "runnerUp": "Brazil", "detailed": false },
+    { "year": 1994, "host": "United States", "winner": "Brazil", "runnerUp": "Italy", "detailed": false },
+    { "year": 1990, "host": "Italy", "winner": "West Germany", "runnerUp": "Argentina", "detailed": false },
+    { "year": 1986, "host": "Mexico", "winner": "Argentina", "runnerUp": "West Germany", "detailed": false },
+    { "year": 1982, "host": "Spain", "winner": "Italy", "runnerUp": "West Germany", "detailed": false },
+    { "year": 1978, "host": "Argentina", "winner": "Argentina", "runnerUp": "Netherlands", "detailed": false },
+    { "year": 1974, "host": "West Germany", "winner": "West Germany", "runnerUp": "Netherlands", "detailed": false },
+    { "year": 1970, "host": "Mexico", "winner": "Brazil", "runnerUp": "Italy", "detailed": false },
+    { "year": 1966, "host": "England", "winner": "England", "runnerUp": "West Germany", "detailed": false },
+    { "year": 1962, "host": "Chile", "winner": "Brazil", "runnerUp": "Czechoslovakia", "detailed": false },
+    { "year": 1958, "host": "Sweden", "winner": "Brazil", "runnerUp": "Sweden", "detailed": false },
+    { "year": 1954, "host": "Switzerland", "winner": "West Germany", "runnerUp": "Hungary", "detailed": false },
+    { "year": 1950, "host": "Brazil", "winner": "Uruguay", "runnerUp": "Brazil", "detailed": false },
+    { "year": 1938, "host": "France", "winner": "Italy", "runnerUp": "Hungary", "detailed": false },
+    { "year": 1934, "host": "Italy", "winner": "Italy", "runnerUp": "Czechoslovakia", "detailed": false },
+    { "year": 1930, "host": "Uruguay", "winner": "Uruguay", "runnerUp": "Argentina", "detailed": false }
+  ]
+}
