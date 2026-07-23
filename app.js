@@ -2,6 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const appContainer = document.getElementById('app');
     const homeLink = document.getElementById('home-link');
     let worldCupData = [
+        ...(typeof worldCupData2020s !== 'undefined' ? worldCupData2020s : []),
         ...worldCupDataRaw.editions.slice(0, 3),
         ...(typeof worldCupData2010s !== 'undefined' ? worldCupData2010s : []),
         ...(typeof worldCupData1990s !== 'undefined' ? worldCupData1990s : []),
@@ -102,7 +103,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         appContainer.innerHTML = html;
 
-        document.getElementById('back-btn').addEventListener('click', renderHome);
+        document.getElementById('back-btn').addEventListener('click', () => {
+            window.currentKnockoutData = null;
+            renderHome();
+        });
+
+        if (edition.detailed && edition.knockout) {
+            window.currentKnockoutData = edition.knockout;
+            setTimeout(() => drawBracketLines(edition.knockout), 50);
+        }
     }
 
     function renderGroups(groups) {
@@ -180,14 +189,15 @@ document.addEventListener('DOMContentLoaded', () => {
         let html = `
             <h2 class="section-title">Knockout Stage</h2>
             <div class="bracket-wrapper">
+                <svg class="bracket-lines" id="bracket-lines"></svg>
                 <div class="bracket">
         `;
 
         const rounds = [
+            { key: 'roundOf32', title: 'Round of 32' },
             { key: 'roundOf16', title: 'Round of 16' },
             { key: 'quarterFinals', title: 'Quarter-finals' },
-            { key: 'semiFinals', title: 'Semi-finals' },
-            { key: 'final', title: 'Final' }
+            { key: 'semiFinals', title: 'Semi-finals' }
         ];
 
         function determineWinner(s1, s2) {
@@ -207,66 +217,154 @@ document.addEventListener('DOMContentLoaded', () => {
             return 0;
         }
 
-        rounds.forEach(round => {
-            if (knockout[round.key]) {
-                html += `
-                    <div class="round ${round.key}">
-                        <h4>${round.title}</h4>
-                `;
+        function renderMatch(match, idStr) {
+            const winner = determineWinner(match.score1, match.score2);
+            const t1Class = winner === 1 ? 'winner-bg' : (winner === 2 ? 'loser-bg' : '');
+            const t2Class = winner === 2 ? 'winner-bg' : (winner === 1 ? 'loser-bg' : '');
 
-                knockout[round.key].forEach(match => {
-                    const winner = determineWinner(match.score1, match.score2);
-                    const t1Class = winner === 1 ? 'winner-bg' : (winner === 2 ? 'loser-bg' : '');
-                    const t2Class = winner === 2 ? 'winner-bg' : (winner === 1 ? 'loser-bg' : '');
-
-                    html += `
-                        <div class="matchup">
-                            <div class="team ${t1Class}">
-                                <span class="team-name-cell">${getFlagHtml(match.team1)} ${match.team1}</span>
-                                <span class="score">${match.score1}</span>
-                            </div>
-                            <div class="team ${t2Class}">
-                                <span class="team-name-cell">${getFlagHtml(match.team2)} ${match.team2}</span>
-                                <span class="score">${match.score2}</span>
-                            </div>
-                        </div>
-                    `;
-                });
-
-                html += `</div>`;
-            }
-        });
-
-        html += `</div></div>`;
-        
-        if (knockout.thirdPlace) {
-             html += `
-                <div style="margin-top: 3rem;">
-                    <h2 class="section-title">Third Place Play-off</h2>
-                    <div class="bracket">
-                        <div class="round" style="min-width: 300px;">
-             `;
-             knockout.thirdPlace.forEach(match => {
-                const winner = determineWinner(match.score1, match.score2);
-                const t1Class = winner === 1 ? 'winner-bg' : (winner === 2 ? 'loser-bg' : '');
-                const t2Class = winner === 2 ? 'winner-bg' : (winner === 1 ? 'loser-bg' : '');
-
-                html += `
-                    <div class="matchup">
-                        <div class="team ${t1Class}">
-                            <span class="team-name-cell">${getFlagHtml(match.team1)} ${match.team1}</span>
-                            <span class="score">${match.score1}</span>
-                        </div>
-                        <div class="team ${t2Class}">
-                            <span class="team-name-cell">${getFlagHtml(match.team2)} ${match.team2}</span>
-                            <span class="score">${match.score2}</span>
-                        </div>
+            return `
+                <div class="matchup" id="${idStr}">
+                    <div class="team ${t1Class}">
+                        <span class="team-name-cell">${getFlagHtml(match.team1)} ${match.team1}</span>
+                        <span class="score">${match.score1}</span>
                     </div>
-                `;
-            });
-            html += `</div></div></div>`;
+                    <div class="team ${t2Class}">
+                        <span class="team-name-cell">${getFlagHtml(match.team2)} ${match.team2}</span>
+                        <span class="score">${match.score2}</span>
+                    </div>
+                </div>
+            `;
         }
 
+        // --- LEFT SIDE ---
+        html += `<div class="bracket-side left-side">`;
+        rounds.forEach(round => {
+            if (knockout[round.key]) {
+                const matches = knockout[round.key];
+                const half = Math.ceil(matches.length / 2);
+                const leftMatches = matches.slice(0, half);
+                
+                if (leftMatches.length > 0) {
+                    html += `<div class="round ${round.key}"><h4>${round.title}</h4>`;
+                    leftMatches.forEach((match, idx) => { html += renderMatch(match, `match-left-${round.key}-${idx}`); });
+                    html += `</div>`;
+                }
+            }
+        });
+        html += `</div>`;
+
+        // --- CENTER ---
+        html += `<div class="bracket-center">`;
+        if (knockout.final) {
+            html += `<div class="round final"><h4>Final</h4>`;
+            knockout.final.forEach((match, idx) => { html += renderMatch(match, `match-center-final-${idx}`); });
+            html += `</div>`;
+        }
+        if (knockout.thirdPlace) {
+            html += `<div class="round thirdPlace"><h4>Third place</h4>`;
+            knockout.thirdPlace.forEach((match, idx) => { html += renderMatch(match, `match-center-thirdPlace-${idx}`); });
+            html += `</div>`;
+        }
+        html += `</div>`;
+
+        // --- RIGHT SIDE ---
+        html += `<div class="bracket-side right-side">`;
+        rounds.forEach(round => {
+            if (knockout[round.key]) {
+                const matches = knockout[round.key];
+                const half = Math.ceil(matches.length / 2);
+                const rightMatches = matches.slice(half);
+                
+                if (rightMatches.length > 0) {
+                    html += `<div class="round ${round.key}"><h4>${round.title}</h4>`;
+                    rightMatches.forEach((match, idx) => { html += renderMatch(match, `match-right-${round.key}-${idx}`); });
+                    html += `</div>`;
+                }
+            }
+        });
+        html += `</div>`;
+
+        html += `</div></div>`;
         return html;
     }
+
+    function drawBracketLines(knockout) {
+        if (!knockout) return;
+        const svg = document.getElementById('bracket-lines');
+        if (!svg) return;
+        
+        const wrapper = svg.parentElement;
+        svg.setAttribute('width', wrapper.scrollWidth);
+        svg.setAttribute('height', wrapper.scrollHeight);
+        svg.innerHTML = '';
+        
+        const svgRect = svg.getBoundingClientRect();
+        
+        function drawLine(id1, id2, side) {
+            const el1 = document.getElementById(id1);
+            const el2 = document.getElementById(id2);
+            if (!el1 || !el2) return;
+            
+            const r1 = el1.getBoundingClientRect();
+            const r2 = el2.getBoundingClientRect();
+            
+            let startX, startY, endX, endY;
+            
+            if (side === 'left') {
+                startX = r1.right - svgRect.left;
+                startY = r1.top + r1.height / 2 - svgRect.top;
+                endX = r2.left - svgRect.left;
+                endY = r2.top + r2.height / 2 - svgRect.top;
+            } else {
+                startX = r1.left - svgRect.left;
+                startY = r1.top + r1.height / 2 - svgRect.top;
+                endX = r2.right - svgRect.left;
+                endY = r2.top + r2.height / 2 - svgRect.top;
+            }
+            
+            const midX = startX + (endX - startX) / 2;
+            
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('d', `M ${startX} ${startY} L ${midX} ${startY} L ${midX} ${endY} L ${endX} ${endY}`);
+            path.setAttribute('fill', 'none');
+            path.setAttribute('stroke', '#dee2e6');
+            path.setAttribute('stroke-width', '2');
+            path.setAttribute('stroke-linejoin', 'round');
+            svg.appendChild(path);
+        }
+
+        const rounds = ['roundOf32', 'roundOf16', 'quarterFinals', 'semiFinals'];
+        
+        for (let i = 0; i < rounds.length - 1; i++) {
+            const currentRound = rounds[i];
+            const nextRound = rounds[i+1];
+            if (!knockout[currentRound] || !knockout[nextRound]) continue;
+            
+            const matches = knockout[currentRound];
+            const half = Math.ceil(matches.length / 2);
+            
+            for (let j = 0; j < half; j++) {
+                drawLine(`match-left-${currentRound}-${j}`, `match-left-${nextRound}-${Math.floor(j/2)}`, 'left');
+            }
+            
+            for (let j = 0; j < matches.length - half; j++) {
+                drawLine(`match-right-${currentRound}-${j}`, `match-right-${nextRound}-${Math.floor(j/2)}`, 'right');
+            }
+        }
+        
+        if (knockout.semiFinals && knockout.final) {
+            drawLine('match-left-semiFinals-0', 'match-center-final-0', 'left');
+            drawLine('match-right-semiFinals-0', 'match-center-final-0', 'right');
+        }
+    }
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+            if (window.currentKnockoutData) {
+                drawBracketLines(window.currentKnockoutData);
+            }
+        }, 100);
+    });
 });

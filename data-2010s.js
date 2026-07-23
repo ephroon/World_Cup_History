@@ -19,10 +19,10 @@ const worldCupData2010s = [
       "roundOf16": [
         {"team1": "Uruguay", "score1": "2", "team2": "South Korea", "score2": "1"},
         {"team1": "United States", "score1": "1", "team2": "Ghana", "score2": "2"},
-        {"team1": "Germany", "score1": "4", "team2": "England", "score2": "1"},
-        {"team1": "Argentina", "score1": "3", "team2": "Mexico", "score2": "1"},
         {"team1": "Netherlands", "score1": "2", "team2": "Slovakia", "score2": "1"},
         {"team1": "Brazil", "score1": "3", "team2": "Chile", "score2": "0"},
+        {"team1": "Germany", "score1": "4", "team2": "England", "score2": "1"},
+        {"team1": "Argentina", "score1": "3", "team2": "Mexico", "score2": "1"},
         {"team1": "Paraguay", "score1": "0 (5)", "team2": "Japan", "score2": "0 (3)"},
         {"team1": "Spain", "score1": "1", "team2": "Portugal", "score2": "0"}
       ],
@@ -64,10 +64,10 @@ const worldCupData2010s = [
       "roundOf16": [
         {"team1": "Germany", "score1": "2", "team2": "Sweden", "score2": "0"},
         {"team1": "Argentina", "score1": "2", "team2": "Mexico", "score2": "1"},
-        {"team1": "England", "score1": "1", "team2": "Ecuador", "score2": "0"},
-        {"team1": "Portugal", "score1": "1", "team2": "Netherlands", "score2": "0"},
         {"team1": "Italy", "score1": "1", "team2": "Australia", "score2": "0"},
         {"team1": "Switzerland", "score1": "0 (0)", "team2": "Ukraine", "score2": "0 (3)"},
+        {"team1": "England", "score1": "1", "team2": "Ecuador", "score2": "0"},
+        {"team1": "Portugal", "score1": "1", "team2": "Netherlands", "score2": "0"},
         {"team1": "Brazil", "score1": "3", "team2": "Ghana", "score2": "0"},
         {"team1": "Spain", "score1": "1", "team2": "France", "score2": "3"}
       ],
@@ -108,18 +108,18 @@ const worldCupData2010s = [
     "knockout": {
       "roundOf16": [
         {"team1": "Germany", "score1": "1", "team2": "Paraguay", "score2": "0"},
-        {"team1": "Denmark", "score1": "0", "team2": "England", "score2": "3"},
-        {"team1": "Sweden", "score1": "1", "team2": "Senegal", "score2": "2"},
-        {"team1": "Spain", "score1": "1 (3)", "team2": "Republic of Ireland", "score2": "1 (2)"},
         {"team1": "Mexico", "score1": "0", "team2": "United States", "score2": "2"},
+        {"team1": "Spain", "score1": "1 (3)", "team2": "Republic of Ireland", "score2": "1 (2)"},
+        {"team1": "South Korea", "score1": "2", "team2": "Italy", "score2": "1"},
+        {"team1": "Denmark", "score1": "0", "team2": "England", "score2": "3"},
         {"team1": "Brazil", "score1": "2", "team2": "Belgium", "score2": "0"},
-        {"team1": "Japan", "score1": "0", "team2": "Turkey", "score2": "1"},
-        {"team1": "South Korea", "score1": "2", "team2": "Italy", "score2": "1"}
+        {"team1": "Sweden", "score1": "1", "team2": "Senegal", "score2": "2"},
+        {"team1": "Japan", "score1": "0", "team2": "Turkey", "score2": "1"}
       ],
       "quarterFinals": [
-        {"team1": "England", "score1": "1", "team2": "Brazil", "score2": "2"},
         {"team1": "Germany", "score1": "1", "team2": "United States", "score2": "0"},
         {"team1": "Spain", "score1": "0 (3)", "team2": "South Korea", "score2": "0 (5)"},
+        {"team1": "England", "score1": "1", "team2": "Brazil", "score2": "2"},
         {"team1": "Senegal", "score1": "0", "team2": "Turkey", "score2": "1"}
       ],
       "semiFinals": [

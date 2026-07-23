@@ -110,17 +110,17 @@ const worldCupDataRaw = {
         "roundOf16": [
           {"team1": "Brazil", "score1": "1 (3)", "team2": "Chile", "score2": "1 (2)"},
           {"team1": "Colombia", "score1": "2", "team2": "Uruguay", "score2": "0"},
-          {"team1": "Netherlands", "score1": "2", "team2": "Mexico", "score2": "1"},
-          {"team1": "Costa Rica", "score1": "1 (5)", "team2": "Greece", "score2": "1 (3)"},
           {"team1": "France", "score1": "2", "team2": "Nigeria", "score2": "0"},
           {"team1": "Germany", "score1": "2", "team2": "Algeria", "score2": "1"},
+          {"team1": "Netherlands", "score1": "2", "team2": "Mexico", "score2": "1"},
+          {"team1": "Costa Rica", "score1": "1 (5)", "team2": "Greece", "score2": "1 (3)"},
           {"team1": "Argentina", "score1": "1", "team2": "Switzerland", "score2": "0"},
           {"team1": "Belgium", "score1": "2", "team2": "United States", "score2": "1"}
         ],
         "quarterFinals": [
           {"team1": "Brazil", "score1": "2", "team2": "Colombia", "score2": "1"},
-          {"team1": "Netherlands", "score1": "0 (4)", "team2": "Costa Rica", "score2": "0 (3)"},
           {"team1": "France", "score1": "0", "team2": "Germany", "score2": "1"},
+          {"team1": "Netherlands", "score1": "0 (4)", "team2": "Costa Rica", "score2": "0 (3)"},
           {"team1": "Argentina", "score1": "1", "team2": "Belgium", "score2": "0"}
         ],
         "semiFinals": [
