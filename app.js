@@ -47,18 +47,97 @@ document.addEventListener('DOMContentLoaded', () => {
         return `<span class="flag-placeholder">🏳️</span>`;
     }
 
-    // Initial render
-    renderHome();
+    const hostThemes = {
+        "Qatar": ["#6d1f45", "#f4d9e5"],
+        "Russia": ["#075ca8", "#e31d3b"],
+        "Brazil": ["#16823b", "#f7c928"],
+        "South Africa": ["#d4472f", "#f1c40f"],
+        "Germany": ["#22252a", "#d6aa3d"],
+        "South Korea / Japan": ["#c92a39", "#2468a2"],
+        "France": ["#1d4e9e", "#ed2939"],
+        "United States": ["#1f4e9e", "#c73545"],
+        "Mexico": ["#006847", "#ce1126"],
+        "Argentina": ["#4ca6d8", "#f4c542"],
+        "Spain": ["#aa151b", "#f1bf00"],
+        "West Germany": ["#333333", "#d6aa3d"],
+        "England": ["#173f8a", "#cf142b"],
+        "Chile": ["#d52b1e", "#0039a6"],
+        "Sweden": ["#1665a3", "#f4c300"],
+        "Switzerland": ["#d52b1e", "#ffffff"],
+        "Italy": ["#008c45", "#cd212a"],
+        "Uruguay": ["#3a9bd9", "#ffffff"]
+    };
+
+    const fallbackPhoto = 'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=85';
+    const photoGallery = [
+        { year: '2022', label: 'Lionel Messi · Argentina', image: 'https://upload.wikimedia.org/wikipedia/commons/c/c1/Lionel_Messi_20180626.jpg' },
+        { year: '2018', label: 'France · Champions', image: 'https://upload.wikimedia.org/wikipedia/commons/a/a5/FIFA_World_Cup_2018_Final_14_Tasnim.jpg' },
+        { year: '2014', label: 'Philipp Lahm · Germany', image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Germany_champions_2014_FIFA_World_Cup.jpg/960px-Germany_champions_2014_FIFA_World_Cup.jpg' },
+        { year: '2010', label: 'Iker Casillas · Spain', image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/2010_FIFA_World_Cup_Spain_with_cup.JPG/960px-2010_FIFA_World_Cup_Spain_with_cup.JPG' },
+        { year: '2006', label: 'Fabio Cannavaro · Italy', image: 'https://upload.wikimedia.org/wikipedia/commons/7/74/Italy_2006_FIFA_World_Cup_Champion_-_Melandri%2C_Napolitano%2C_Cannavaro_and_Lippi.jpg' },
+        { year: '2002', label: 'Ronaldo 9 · Brazil', image: 'https://upload.wikimedia.org/wikipedia/commons/d/d5/Ronaldo_2002_cropped.jpg' },
+        { year: '1986', label: 'Diego Maradona · Argentina', image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Maradona_cup_azteca.jpg/960px-Maradona_cup_azteca.jpg' },
+        { year: '1970', label: 'Pelé · Brazil', image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Pele_celebrating_1970.jpg/960px-Pele_celebrating_1970.jpg' },
+        { year: '1966', label: 'Bobby Moore · England', image: fallbackPhoto },
+        { year: '1958', label: 'Pelé · Sweden', image: fallbackPhoto }
+    ];
+
+    function imageWithFallback(image, alt) {
+        return `<img src="${image}" alt="${alt}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackPhoto}'">`;
+    }
+
+    function getEditionImage(year) {
+        return photoGallery.find(photo => photo.year === String(year))?.image || fallbackPhoto;
+    }
+
+    function applyTheme(host) {
+        const [primary, secondary] = hostThemes[host] || ["#0e7490", "#f0b429"];
+        document.documentElement.style.setProperty('--edition-primary', primary);
+        document.documentElement.style.setProperty('--edition-secondary', secondary);
+    }
+
+    function renderLanding() {
+        appContainer.innerHTML = `
+            <section class="landing-hero">
+                <div class="hero-copy">
+                    <p class="eyebrow">FIFA WORLD CUP ARCHIVE</p>
+                    <h1>Legends of the <span>beautiful game.</span></h1>
+                    <p class="hero-description">Walk through every tournament, every era, and the players who made football history unforgettable.</p>
+                    <button class="primary-btn" id="explore-btn">Explore the tournaments <span>→</span></button>
+                </div>
+                <div class="legends-collage" aria-label="Iconic World Cup players">
+                    <figure class="legend-card legend-card-main">${imageWithFallback(photoGallery[6].image, photoGallery[6].label)}<figcaption>${photoGallery[6].label}</figcaption></figure>
+                    <figure class="legend-card legend-card-top">${imageWithFallback(photoGallery[5].image, photoGallery[5].label)}<figcaption>${photoGallery[5].label}</figcaption></figure>
+                    <figure class="legend-card legend-card-bottom">${imageWithFallback(photoGallery[0].image, photoGallery[0].label)}<figcaption>${photoGallery[0].label}</figcaption></figure>
+                    <div class="hero-ball">⚽</div>
+                </div>
+            </section>
+            <section class="photo-wall">
+                <div class="photo-wall-heading"><p class="eyebrow">THE MOMENTS</p><h2>Champions in focus.</h2><p>Captains, celebrations and the photographs that define each era.</p></div>
+                <div class="photo-grid">${photoGallery.map(photo => `<figure class="archive-photo">${imageWithFallback(photo.image, photo.label)}<figcaption><strong>${photo.year}</strong><span>${photo.label}</span></figcaption></figure>`).join('')}</div>
+            </section>
+            <section class="legacy-strip">
+                <div><strong>22</strong><span>tournaments</span></div>
+                <div><strong>1930—2022</strong><span>a century of stories</span></div>
+                <div><strong>∞</strong><span>unforgettable moments</span></div>
+            </section>
+        `;
+        document.getElementById('explore-btn').addEventListener('click', renderHome);
+    }
+
+    renderLanding();
 
     homeLink.addEventListener('click', () => {
-        renderHome();
+        renderLanding();
     });
 
     function renderHome() {
         appContainer.innerHTML = `
-            <div class="details-header">
-                <h1>All World Cup Editions</h1>
-            </div>
+            <section class="archive-heading">
+                <p class="eyebrow">THE ARCHIVE</p>
+                <h1>Choose your <span>era.</span></h1>
+                <p>Every host, winner, group table and knockout journey in one place.</p>
+            </section>
             <div class="editions-grid" id="editions-grid"></div>
         `;
 
@@ -67,10 +146,16 @@ document.addEventListener('DOMContentLoaded', () => {
         worldCupData.forEach((edition, index) => {
             const card = document.createElement('div');
             card.className = 'edition-card';
+            const [primary, secondary] = hostThemes[edition.host] || ['#0e7490', '#f0b429'];
+            card.style.setProperty('--card-primary', primary);
+            card.style.setProperty('--card-secondary', secondary);
             card.innerHTML = `
+                <div class="card-ribbon">${edition.detailed ? 'FULL ARCHIVE' : 'TOURNAMENT'}</div>
+                <img class="edition-photo" src="${getEditionImage(edition.year)}" alt="${edition.year} World Cup archive" loading="lazy" onerror="this.onerror=null;this.src='${fallbackPhoto}'">
                 <div class="edition-year">${edition.year}</div>
                 <div class="edition-host">${edition.host}</div>
                 <div class="edition-winner">🏆 ${getFlagHtml(edition.winner)} ${edition.winner}</div>
+                <span class="card-arrow">↗</span>
             `;
             card.addEventListener('click', () => renderEdition(index));
             grid.appendChild(card);
@@ -79,6 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function renderEdition(index) {
         const edition = worldCupData[index];
+        applyTheme(edition.host);
         
         let html = `
             <button class="back-btn" id="back-btn">← Back to All Editions</button>
@@ -168,6 +254,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <span>${getFlagHtml(match.team1)} ${match.team1}</span>
                             <span><strong>${match.score1} - ${match.score2}</strong></span>
                             <span>${match.team2} ${getFlagHtml(match.team2)}</span>
+                            ${match.date || match.venue ? `<small class="match-meta">${match.date || ''}${match.date && match.venue ? ' · ' : ''}${match.venue || ''}</small>` : ''}
                         </div>
                     `;
                 });
@@ -325,11 +412,12 @@ document.addEventListener('DOMContentLoaded', () => {
             const midX = startX + (endX - startX) / 2;
             
             const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-            path.setAttribute('d', `M ${startX} ${startY} L ${midX} ${startY} L ${midX} ${endY} L ${endX} ${endY}`);
+            path.setAttribute('d', `M ${startX} ${startY} C ${midX} ${startY}, ${midX} ${endY}, ${endX} ${endY}`);
             path.setAttribute('fill', 'none');
-            path.setAttribute('stroke', '#dee2e6');
-            path.setAttribute('stroke-width', '2');
-            path.setAttribute('stroke-linejoin', 'round');
+            path.setAttribute('stroke', getComputedStyle(document.documentElement).getPropertyValue('--edition-primary').trim());
+            path.setAttribute('stroke-opacity', '0.35');
+            path.setAttribute('stroke-width', '2.5');
+            path.setAttribute('stroke-linecap', 'round');
             svg.appendChild(path);
         }
 
